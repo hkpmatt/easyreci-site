@@ -1,50 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant-HK">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Easy Reci</title>
-<meta name="description" content="Easy Reci — Hong Kong supermarket discounts, turned into recipes worth cooking.">
+<title>Easy Reci 易煮：超市特價食譜</title>
+<meta name="description" content="唔使諗今晚煮乜。Easy Reci 易煮每朝用香港超市當日特價，為你預備新食譜，每餐幾錢一早計好。Hong Kong supermarket deals, turned into recipes priced per meal.">
+<meta name="apple-itunes-app" content="app-id=6818282163">
+<meta property="og:title" content="Easy Reci 易煮：超市特價食譜">
+<meta property="og:description" content="每朝用香港超市當日特價，為你預備新食譜，每餐幾錢一早計好。">
+<meta property="og:image" content="https://easyreci.com/assets/icon.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <style>
   :root {
-    --bg: #ffffff;
-    --surface: #f7f7f5;
-    --text: #1c1c1a;
-    --muted: #5f5f58;
-    --line: #e3e3dd;
-    --accent: #2f7d5d;
+    --bg: #fbf8f1;
+    --surface: #f3eee2;
+    --text: #1d211c;
+    --muted: #5d6258;
+    --line: #e2dccd;
+    --accent: #1f6a43;
+    --on-accent: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #141513;
-      --surface: #1d1f1c;
-      --text: #ececE6;
-      --muted: #a3a39a;
-      --line: #2e302c;
-      --accent: #6fc49a;
+      --bg: #141613;
+      --surface: #1d201c;
+      --text: #ecebe4;
+      --muted: #a4a79c;
+      --line: #2f332d;
+      --accent: #6cc493;
+      --on-accent: #10160f;
     }
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    display: flex; min-height: 100vh; align-items: center; justify-content: center;
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang HK", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
-  .wrap { max-width: 560px; padding: 48px 16px; }
-  h1 { font-size: 2rem; margin: 0 0 12px; text-wrap: balance; }
-  p { color: var(--muted); }
-  .links { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  .hero { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; padding-block: 40px 48px; }
+  .hero-text { min-width: 0; }
+  .app { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+  .app img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .app small { display: block; color: var(--muted); font-size: .9rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.2; margin: 0 0 16px; text-wrap: balance; font-weight: 600; }
+  .lead { color: var(--muted); font-size: 1.1rem; max-width: 34em; margin: 0 0 28px; }
+  .cta { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--on-accent);
+    text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 12px; }
+  .cta:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .note { color: var(--muted); font-size: .9rem; margin-top: 12px; }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .shots img { width: 100%; height: auto; border-radius: 16px; display: block; background: var(--surface); }
+  section { padding-block: 40px; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.35rem; margin: 0 0 20px; text-wrap: balance; }
+  .features { display: grid; grid-template-columns: 1fr; gap: 20px 32px; }
+  .features h3 { font-size: 1rem; margin: 0 0 4px; }
+  .features p { margin: 0; color: var(--muted); }
+  .en p { color: var(--muted); max-width: 40em; }
+  footer { border-top: 1px solid var(--line); padding-block: 24px 40px; color: var(--muted); font-size: .9rem; }
   a { color: var(--accent); }
+  @media (min-width: 760px) {
+    .hero { grid-template-columns: 1.05fr 1fr; padding-block: 64px; }
+    .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Easy Reci</h1>
-  <p>Hong Kong supermarket discounts, turned into recipes worth cooking. Currently in
-  private testing.</p>
-  <div class="links">
-    <p><a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a></p>
+  <div class="hero">
+    <div class="hero-text">
+      <div class="app">
+        <img src="assets/icon.png" alt="Easy Reci 易煮 app icon">
+        <div><strong>Easy Reci 易煮</strong><small>iPhone · App Store 免費下載</small></div>
+      </div>
+      <h1>唔使諗今晚煮乜，睇吓今日邊樣特價先</h1>
+      <p class="lead">每朝根據香港超市當日特價，為你預備新食譜。每餐幾錢、慳咗幾多，一早計好；購物清單喺超市冇網都用得。</p>
+      <a class="cta" href="https://apps.apple.com/hk/app/id6818282163">喺 App Store 下載</a>
+      <p class="note">HKTVmall、惠康、city'super 及 Market Place 每日特價</p>
+    </div>
+    <div class="shots">
+      <img src="assets/zh-2.jpg" alt="食譜頁：每餐價錢同營養" width="507" height="1100">
+      <img src="assets/zh-4.jpg" alt="超市特價：逐間超市睇折扣同完結日期" loading="lazy" width="507" height="1100">
+      <img src="assets/zh-3.jpg" alt="AI 煮：講低想食咩，即刻出食譜" loading="lazy" width="507" height="1100">
+    </div>
   </div>
+
+  <section>
+    <h2>點樣幫你慳錢慳時間</h2>
+    <div class="features">
+      <div><h3>每朝新食譜</h3><p>用今日真正減價嘅食材，配好每餐份量同價錢。</p></div>
+      <div><h3>每餐幾錢，一早計好</h3><p>食譜列明每餐價錢同慳咗幾多，買餸前已經知道要使幾多。</p></div>
+      <div><h3>超市特價，一次睇晒</h3><p>逐間超市睇今日折扣同優惠完結日期。</p></div>
+      <div><h3>購物清單</h3><p>幾個食譜一張清單，相同材料自動合併，計好要買幾多包，冇網都用得。</p></div>
+      <div><h3>AI 煮</h3><p>講低雪櫃有咩，AI 用今日超市價錢幫你出食譜，只用你有嘅廚具。</p></div>
+      <div><h3>街坊社區</h3><p>睇吓其他人今日煮咗咩，留低評分同貼士。</p></div>
+    </div>
+  </section>
+
+  <section class="en" lang="en">
+    <h2>In English</h2>
+    <p>Easy Reci turns today's Hong Kong supermarket deals into recipes you can cook tonight. Every recipe shows its price
+    per meal and what you save, deals are listed store by store with their end dates, and the shopping list merges items
+    across recipes and works offline in the supermarket.</p>
+    <p><a href="https://apps.apple.com/hk/app/id6818282163">Download on the App Store</a> · free on iPhone</p>
+  </section>
+
+  <footer>
+    <a href="support.html">支援 Support</a> · <a href="privacy.html">私隱政策 Privacy Policy</a>
+  </footer>
 </div>
 </body>
 </html>
